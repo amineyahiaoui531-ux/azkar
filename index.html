@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b52">
+<meta name="description" content="أذكار المسلم: أذكار الصباح والمساء وأذكار بعد الصلاة والنوم مع عدّاد ومسبحة إلكترونية.">
+<title>أذكار المسلم</title>
+
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><text y='.9em' font-size='90'>📿</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--tx:#14302a;--mut:#5e746c;--ac:#1f6b52;--gold:#b8912a;--ln:#d8e3de;--fs:23px;color-scheme:light}
+[data-theme=dark]{--bg:#0f1a17;--card:#172521;--tx:#e8f0ec;--mut:#8fa69d;--ac:#45b98d;--gold:#d9b450;--ln:#243832;color-scheme:dark}
+[data-cat=masa]{--ac:#34508f}[data-theme=dark][data-cat=masa]{--ac:#7f9ae0}
+[data-cat=nawm]{--ac:#5a4a8a}[data-theme=dark][data-cat=nawm]{--ac:#a493da}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background .3s}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 90px}
+header{padding:22px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-family:Amiri,serif;font-size:34px;color:var(--ac);line-height:1}
+.date{font-size:13px;color:var(--mut);margin-top:6px}
+.tools{display:flex;gap:6px}
+.tools button,.ic{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;min-width:40px;height:40px;font:600 15px Tajawal,sans-serif;cursor:pointer}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;scrollbar-width:none}
+nav button{flex:0 0 auto;border:0;background:var(--card);color:var(--mut);padding:10px 16px;border-radius:999px;font:500 15px Tajawal,sans-serif;cursor:pointer;border:1px solid var(--ln)}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:6px;background:var(--ln);border-radius:9px;overflow:hidden;margin:2px 0 6px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:20px 18px 14px;margin-bottom:14px;cursor:pointer;user-select:none;transition:opacity .3s,transform .1s}
+.card:active{transform:scale(.99)}
+.card.ok{opacity:.5}
+.tx{font-family:Amiri,serif;font-size:var(--fs);line-height:2;text-align:justify}
+.f{font-size:13.5px;color:var(--mut);margin-top:10px;border-right:3px solid var(--gold);padding-right:10px;line-height:1.7}
+.ft{display:flex;align-items:center;gap:10px;margin-top:14px}
+.rep{flex:1;font-size:13px;color:var(--mut)}
+.cnt{width:58px;height:58px;border-radius:50%;border:0;background:var(--ac);color:#fff;font:700 21px Tajawal,sans-serif;cursor:pointer}
+.ok .cnt{background:var(--gold)}
+.tsb{text-align:center;padding:30px 0}
+.ring{width:240px;height:240px;border-radius:50%;margin:20px auto;border:10px solid var(--ln);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:relative}
+.ring b{font-size:64px;color:var(--ac)}
+.ring span{font-family:Amiri,serif;font-size:22px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.row button{padding:0 14px}
+.row .on{background:var(--ac);color:#fff}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,120px);background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:14px;font-size:15px;transition:transform .3s;z-index:9}
+#toast.show{transform:translate(-50%,0)}
+.acts{display:flex;gap:5px}.acts .ic{min-width:36px;height:36px;padding:0 8px;font-size:14px}.rep{font-size:12px}
+[data-pal=b]{--ac:#8a4b2a!important}[data-pal=c]{--ac:#1d6f80!important}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>أذكار المسلم</h1><div class="date" id="date"></div><div class="date" id="stk"></div></div>
+ <div class="tools">
+  <button id="fsUp" aria-label="تكبير الخط">+أ</button>
+  <button id="fsDn" aria-label="تصغير الخط">-أ</button>
+  <button id="pal" aria-label="لون التطبيق">🎨</button>
+  <button id="theme" aria-label="الوضع الليلي">☾</button>
+ </div>
+</header>
+<nav id="tabs"></nav>
+<div id="head"></div>
+<main id="list"></main>
+</div>
+<div id="toast"></div>
+<script>
+// روابط التلاوة (الشيخ ياسر الدوسري). لأي ذكر آخر أضف له: a:["رابط mp3"]
+const AUD={
+ kursi:["https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/002255.mp3"],
+ qul:["https://server11.mp3quran.net/yasser/112.mp3","https://server11.mp3quran.net/yasser/113.mp3","https://server11.mp3quran.net/yasser/114.mp3"]};
+const KURSI="اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ";
+const QUL="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ.<br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.<br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ";
+function day(m){
+ const a=m?"أصبحنا وأصبح":"أمسينا وأمسى",t=m?"هذا اليوم":"هذه الليلة";
+ return [
+ {t:"أعوذ بالله من الشيطان الرجيم<br>"+KURSI,c:1,f:"آية الكرسي"},
+ {t:QUL,c:3,f:"سورة الإخلاص والمعوذتان"},
+ {t:`${a} الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في ${t} وخير ما بعده، وأعوذ بك من شر ما في ${t} وشر ما بعده، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذابٍ في النار وعذابٍ في القبر`,c:1},
+ {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",c:1,f:"سيد الاستغفار: من قاله موقنًا به فمات من يومه أو ليلته دخل الجنة (البخاري)"},
+ {t:m?"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور":"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير",c:1},
+ {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3,f:"من قالها ثلاثًا لم يضره شيء (أبو داود والترمذي)"},
+ {t:"رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا",c:3},
+ {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت",c:3},
+ {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين",c:1},
+ {t:"حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",c:7},
+ ...(m?[]:[{t:"أعوذ بكلمات الله التامات من شر ما خلق",c:3}]),
+ {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:10},
+ {t:"سبحان الله وبحمده",c:100,f:"من قالها في يوم مائة مرة حُطّت خطاياه وإن كانت مثل زبد البحر (البخاري)"}]}
+const C=[
+ {id:"sabah",n:"الصباح",l:day(1)},
+ {id:"masa",n:"المساء",l:day(0)},
+ {id:"salah",n:"بعد الصلاة",l:[
+  {t:"أستغفر الله",c:3},
+  {t:"اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",c:1},
+  {t:"سبحان الله",c:33},{t:"الحمد لله",c:33},{t:"الله أكبر",c:33},
+  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:1,f:"تمام المائة (مسلم)"},
+  {t:KURSI,c:1,f:"آية الكرسي"}]},
+ {id:"nawm",n:"النوم",l:[
+  {t:KURSI,c:1,f:"آية الكرسي"},
+  {t:QUL,c:3,f:"يجمع كفيه وينفث فيهما ويقرأ ثم يمسح بهما ما استطاع من جسده (البخاري)"},
+  {t:"باسمك اللهم أموت وأحيا",c:1},
+  {t:"سبحان الله",c:33},{t:"الحمد لله",c:33},{t:"الله أكبر",c:34}]},
+ {id:"wake",n:"الاستيقاظ",l:[
+  {t:"الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور",c:1,f:"البخاري"}]},
+ {id:"home",n:"الخروج والدخول",l:[
+  {t:"بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله",c:1,f:"عند الخروج من المنزل (أبو داود والترمذي)"},
+  {t:"اللهم إني أعوذ بك أن أَضِلّ أو أُضَلّ، أو أَزِلّ أو أُزَلّ، أو أَظلِم أو أُظلَم، أو أَجهَل أو يُجهَل عليّ",c:1,f:"عند الخروج (أبو داود)"},
+  {t:"بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا",c:1,f:"عند دخول المنزل (أبو داود)"}]},
+ {id:"food",n:"الطعام",l:[
+  {t:"بسم الله",c:1,f:"قبل الطعام، فإن نسي في أوله قال: بسم الله أوله وآخره (أبو داود والترمذي)"},
+  {t:"الحمد لله الذي أطعمني هذا ورزقنيه من غير حولٍ مني ولا قوة",c:1,f:"بعد الطعام (أبو داود والترمذي)"}]},
+ {id:"safar",n:"السفر",l:[
+  {t:"الله أكبر، الله أكبر، الله أكبر، سبحان الذي سخّر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون، اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى، اللهم هوّن علينا سفرنا هذا واطوِ عنا بُعده",c:1,f:"مسلم"}]},
+ {id:"karb",n:"الكرب والهم",l:[
+  {t:"لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم",c:1,f:"البخاري ومسلم"},
+  {t:"لا إله إلا أنت سبحانك إني كنت من الظالمين",c:1,f:"دعوة ذي النون (الترمذي)"},
+  {t:"اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضَلَع الدَّين وغلبة الرجال",c:1,f:"البخاري"}]},
+ {id:"fav",n:"⭐ المفضلة"},
+ {id:"tsb",n:"المسبحة"}];
+const $=s=>document.querySelector(s),R=document.documentElement;
+let S={};try{S=JSON.parse(localStorage.getItem("azkar"))||{}}catch(e){}
+const today=new Date().toDateString();
+if(S.d!==today){S.d=today;S.c={}}if(S.tg==null)S.tg=33;S.tb=S.tb||0;S.fv=S.fv||[];
+const save=()=>{try{localStorage.setItem("azkar",JSON.stringify(S))}catch(e){}};
+const h=new Date().getHours();
+let cur=h>=4&&h<14?"sabah":"masa";
+R.dataset.theme=S.th||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const setFs=()=>R.style.setProperty("--fs",(S.fs||23)+"px");setFs();
+try{$("#date").textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)}
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+function render(){
+ R.dataset.cat=cur;
+ $("#tabs").innerHTML=C.map(c=>`<button class="${c.id===cur?"on":""}" data-id="${c.id}">${c.n}</button>`).join("");
+ if(cur==="tsb")return tsb();
+ const c=cat();if(!c.l.length){$("#head").innerHTML="";$("#list").innerHTML='<p class="tsb" style="color:var(--mut)">اضغط ☆ على أي ذكر لإضافته هنا</p>';return}
+ const d=S.c[cur]||(S.c[cur]=c.l.map(()=>0));
+ $("#head").innerHTML=`<div class="bar"><i id="pb"></i></div><div class="meta"><span id="pt"></span><button class="ic" id="rst" style="height:30px;padding:0 12px">إعادة البدء</button></div>`;
+ $("#list").innerHTML=c.l.map((z,i)=>`<article class="card ${d[i]>=z.c?"ok":""}" data-i="${i}"><p class="tx">${z.t}</p>${z.f?`<p class="f">${z.f}</p>`:""}<div class="ft"><div class="acts"><button class="ic" data-cp="${i}">نسخ</button><button class="ic" data-fv="${i}" aria-label="المفضلة">${S.fv.includes(key(i))?"★":"☆"}</button><button class="ic" data-sy="${i}" aria-label="استماع">🔊</button><button class="ic" data-im="${i}" aria-label="مشاركة كصورة">🖼</button></div><span class="rep">${z.c>1?"التكرار: "+z.c+" مرات":"مرة واحدة"}</span><button class="cnt" aria-label="العد">${d[i]>=z.c?"✓":z.c-d[i]}</button></div></article>`).join("");
+ prog();
+}
+function prog(){
+ const c=cat(),d=S.c[cur];let a=0,b=0;
+ c.l.forEach((z,i)=>{a+=Math.min(d[i],z.c);b+=z.c});
+ $("#pb").style.width=(a/b*100)+"%";
+ const n=c.l.filter((z,i)=>d[i]>=z.c).length;
+ $("#pt").textContent=`أنجزت ${n} من ${c.l.length}`;
+ return n===c.l.length;
+}
+function tap(i){
+ const c=cat(),z=c.l[i],d=S.c[cur];
+ if(d[i]>=z.c)return;
+ d[i]++;buzz(12);
+ const el=$(`.card[data-i="${i}"]`),b=el.querySelector(".cnt");
+ if(d[i]>=z.c){
+  b.textContent="✓";el.classList.add("ok");buzz([30,40,30]);
+  const nx=[...document.querySelectorAll(".card:not(.ok)")][0];
+  if(nx)setTimeout(()=>nx.scrollIntoView({behavior:"smooth",block:"center"}),250);
+ }else b.textContent=z.c-d[i];
+ if(prog()&&d[i]===z.c){toast("أتممت أذكار "+c.n+"، تقبّل الله منك");if(cur==="sabah"||cur==="masa"){mark();upd()}}
+ save();
+}
+function tsb(){
+ const ph=["سبحان الله","الحمد لله","لا إله إلا الله","الله أكبر","أستغفر الله"];
+ S.ph=S.ph||0;
+ $("#head").innerHTML="";
+ $("#list").innerHTML=`<section class="tsb"><div class="row">${ph.map((p,i)=>`<button class="ic ${i===S.ph?"on":""}" data-ph="${i}">${p}</button>`).join("")}</div>
+ <div class="ring" id="ring" role="button" tabindex="0" aria-label="سبّح"><b id="tc">${S.tb}</b><span>${ph[S.ph]}</span><small style="color:var(--mut);margin-top:6px">الهدف: ${S.tg||"مفتوح"}</small></div>
+ <div class="row">${[33,100,0].map(n=>`<button class="ic ${n===S.tg?"on":""}" data-tg="${n}">${n||"بلا حد"}</button>`).join("")}<button class="ic" id="tz">تصفير</button></div></section>`;
+}
+document.addEventListener("click",e=>{
+ const t=e.target;
+ if(t.dataset.id){cur=t.dataset.id;render();scrollTo({top:0});return}
+ if(t.dataset.cp){const z=cat().l[t.dataset.cp];const txt=z.t.replace(/<br>/g,"\n");
+  copy(txt);return}
+ if(t.dataset.fv){const k=key(+t.dataset.fv),j=S.fv.indexOf(k);j<0?S.fv.push(k):S.fv.splice(j,1);S.c.fav=null;save();if(cur==="fav")render();else t.textContent=j<0?"★":"☆";toast(j<0?"أُضيف إلى المفضلة":"أُزيل من المفضلة");return}
+ if(t.dataset.sy){play(cat().l[t.dataset.sy]);return}
+ if(t.dataset.im){img(cat().l[t.dataset.im]);return}
+ if(t.id==="rst"){S.c[cur]=null;save();render();toast("تمت إعادة البدء");return}
+ if(t.dataset.ph){S.ph=+t.dataset.ph;S.tb=0;save();tsb();return}
+ if(t.dataset.tg){S.tg=+t.dataset.tg;save();tsb();return}
+ if(t.id==="tz"){S.tb=0;save();tsb();return}
+ if(t.closest("#ring")){S.tb++;$("#tc").textContent=S.tb;buzz(10);
+  if(S.tg&&S.tb%S.tg===0){buzz([40,50,40]);toast("أتممت "+S.tb+" تسبيحة")}save();return}
+ const card=t.closest(".card");if(card)tap(+card.dataset.i);
+});
+document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&e.target.id==="ring"){e.preventDefault();e.target.click()}});
+$("#theme").onclick=()=>{S.th=R.dataset.theme=R.dataset.theme==="dark"?"light":"dark";save()};
+$("#fsUp").onclick=()=>{S.fs=Math.min((S.fs||23)+2,36);setFs();save()};
+$("#fsDn").onclick=()=>{S.fs=Math.max((S.fs||23)-2,16);setFs();save()};
+function cat(){if(cur==="fav")return{n:"المفضلة",l:S.fv.map(k=>{const[a,b]=k.split(":");return C.find(x=>x.id===a).l[b]})};return C.find(x=>x.id===cur)}
+function key(i){return cur==="fav"?S.fv[i]:cur+":"+i}
+function mark(){S.days=S.days||[];if(!S.days.includes(today))S.days.push(today);S.days=S.days.slice(-400);save()}
+function upd(){let n=0;const d=new Date(),ds=S.days||[];if(!ds.includes(d.toDateString()))d.setDate(d.getDate()-1);while(ds.includes(d.toDateString())){n++;d.setDate(d.getDate()-1)}$("#stk").textContent=n?"🔥 "+n+" يوم متتالٍ مع الأذكار":""}
+function say(s){const sy=window.speechSynthesis;if(!sy)return toast("الاستماع غير مدعوم في هذا المتصفح");sy.cancel();const u=new SpeechSynthesisUtterance(s.replace(/<br>/g," ").replace(/[۝ۚۖۗ]/g," "));const v=sy.getVoices().find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;u.lang=v?v.lang:"ar-SA";u.rate=.85;u.onerror=()=>toast("تعذّر التشغيل، تأكد من وجود صوت عربي في إعدادات جهازك");sy.speak(u)}
+let AU=null;
+function play(z){if(window.speechSynthesis)speechSynthesis.cancel();if(AU){const same=AU._z===z;AU.pause();AU=null;if(same)return}
+ const list=z.a||(z.t.includes(KURSI)?AUD.kursi:z.t.includes(QUL)?AUD.qul:null);
+ if(!list)return say(z.t);
+ let k=0;const nx=()=>{if(k>=list.length){AU=null;return}AU=new Audio(list[k++]);AU._z=z;AU.onended=nx;AU.onerror=()=>{AU=null;toast("تعذّر تحميل التلاوة، سيُقرأ بالصوت الآلي");say(z.t)};AU.play().catch(()=>{})};
+ nx();toast("جارٍ تشغيل التلاوة")}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+function copy(s){const ok=()=>toast("تم النسخ"),old=()=>{const a=document.createElement("textarea");a.value=s;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,s.length);let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();if(r)ok();else if(navigator.share)navigator.share({text:s}).catch(()=>{});else toast("تعذّر النسخ، افتح التطبيق في المتصفح")};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(ok,old);else old()}
+function img(z){const cv=document.createElement("canvas");cv.width=cv.height=1080;const g=cv.getContext("2d"),gold="#d9b450";
+ g.fillStyle="#14302a";g.fillRect(0,0,1080,1080);g.strokeStyle=gold;g.lineWidth=6;g.strokeRect(40,40,1000,1000);
+ const txt=z.t.replace(/<br>/g," "),fs=txt.length>500?28:txt.length>200?40:58;g.font=fs+"px Amiri, serif";g.direction="rtl";g.textAlign="center";g.fillStyle="#fff";
+ const L=[];let ln="";for(const w of txt.split(" ")){const tt=ln?ln+" "+w:w;if(g.measureText(tt).width>880){L.push(ln);ln=w}else ln=tt}L.push(ln);
+ const lh=fs*1.9;let y=540-(L.length-1)*lh/2;L.forEach(l=>{g.fillText(l,540,y);y+=lh});
+ g.font="30px Tajawal, sans-serif";g.fillStyle=gold;g.fillText("أذكار المسلم",540,1010);
+ cv.toBlob(async b=>{const f=new File([b],"zikr.png",{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]})}catch(e){return}const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="zikr.png";a.click()})}
+R.dataset.pal=S.pal||"";
+$("#pal").onclick=()=>{const p=["","b","c"];S.pal=R.dataset.pal=p[(p.indexOf(S.pal||"")+1)%3];save()};
+upd();render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

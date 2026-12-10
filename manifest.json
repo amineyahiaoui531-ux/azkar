@@ -1,0 +1,33 @@
+{
+ "name": "أذكار المسلم",
+ "short_name": "أذكار المسلم",
+ "description": "أذكار الصباح والمساء وأذكار اليوم والليلة مع عدّاد ومسبحة",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#1f6b52",
+ "theme_color": "#1f6b52",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
